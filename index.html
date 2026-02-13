@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>쿠팡 구매 데이터 시각화 시뮬레이터</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>쿠팡 구매 데이터 시각화 시뮬레이터</h1>
+    <p>CSV 파일을 업로드하면 5년 구매 패턴을 인터랙티브하게 확인할 수 있습니다.</p>
+  </header>
+
+  <main>
+    <section class="card controls">
+      <div class="control-row">
+        <label for="csvFile">CSV 파일</label>
+        <input id="csvFile" type="file" accept=".csv,text/csv" />
+      </div>
+
+      <div class="control-row">
+        <label for="startDate">시작일</label>
+        <input id="startDate" type="date" />
+      </div>
+
+      <div class="control-row">
+        <label for="endDate">종료일</label>
+        <input id="endDate" type="date" />
+      </div>
+
+      <button id="applyFilter" type="button">필터 적용</button>
+      <p id="status">CSV 파일을 선택해주세요. (필수 컬럼: 품목/상품명, 가격/결제금액, 구매일/주문일)</p>
+    </section>
+
+    <section class="stats-grid" id="statsGrid">
+      <article class="card stat">
+        <h2>총 지출</h2>
+        <p id="totalSpend">-</p>
+      </article>
+      <article class="card stat">
+        <h2>총 구매 건수</h2>
+        <p id="totalOrders">-</p>
+      </article>
+      <article class="card stat">
+        <h2>평균 구매 금액</h2>
+        <p id="avgSpend">-</p>
+      </article>
+      <article class="card stat">
+        <h2>고유 품목 수</h2>
+        <p id="uniqueItems">-</p>
+      </article>
+    </section>
+
+    <section class="charts-grid">
+      <article class="card chart-card">
+        <h2>월별 지출 추이</h2>
+        <canvas id="monthlyChart" width="820" height="320"></canvas>
+      </article>
+
+      <article class="card chart-card">
+        <h2>상위 품목 지출 TOP 10</h2>
+        <canvas id="topItemsChart" width="820" height="320"></canvas>
+      </article>
+
+      <article class="card chart-card">
+        <h2>요일별 구매 건수</h2>
+        <canvas id="weekdayChart" width="820" height="320"></canvas>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <small>로컬 브라우저에서만 동작합니다. 업로드된 CSV는 서버로 전송되지 않습니다.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
